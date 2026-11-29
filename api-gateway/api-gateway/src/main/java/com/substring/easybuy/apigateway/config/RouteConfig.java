@@ -1,6 +1,8 @@
-package com.substring.easybuy.apigateway;
+package com.substring.easybuy.apigateway.config;
 
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.cloud.gateway.filter.ratelimit.KeyResolver;
+import org.springframework.cloud.gateway.filter.ratelimit.RedisRateLimiter;
 import org.springframework.cloud.gateway.route.RouteLocator;
 import org.springframework.cloud.gateway.route.builder.RouteLocatorBuilder;
 import org.springframework.context.annotation.Bean;
@@ -16,6 +18,8 @@ public class RouteConfig {
     private final String productServiceId;
     private final String cartOrderServiceId;
     private final String inventoryServiceId;
+    private KeyResolver keyResolver;
+    private RedisRateLimiter redisRateLimiter;
 
     public RouteConfig(@Value("${PRODUCT_APPLICATION_NAME}") String productServiceId, @Value("${CART_ORDER_APPLICATION_NAME}") String cartOrderServiceId
             , @Value("${INVENTORY_APPLICATION_NAME}") String inventoryServiceId) {
@@ -31,6 +35,7 @@ public class RouteConfig {
                         .path("/products", "/products/**")
                         .filters(f -> f
                                 .addRequestHeader("x-api-gateway", "value from api gateway")
+                                .requestRateLimiter(rateLimitConfig -> rateLimitConfig.setKeyResolver(keyResolver).setRateLimiter(redisRateLimiter))
                                 .circuitBreaker(c -> c.setName("productCircuitBreaker")
                                                             .setFallbackUri("forward:/product-fallback"))
                                 .rewritePath("^/products$", "/api/products")
