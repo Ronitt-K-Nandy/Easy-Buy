@@ -5,6 +5,7 @@ import com.substring.easybuy.cart_order.dto.PagedResponse;
 import com.substring.easybuy.cart_order.dto.ProductResponse;
 import com.substring.easybuy.cart_order.dto.ProductSnapshot;
 import io.github.resilience4j.circuitbreaker.annotation.CircuitBreaker;
+import io.github.resilience4j.ratelimiter.annotation.RateLimiter;
 import io.github.resilience4j.retry.annotation.Retry;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -16,7 +17,6 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.client.RestTemplate;
-import reactor.core.publisher.Mono;
 
 @RestController
 @Validated
@@ -76,5 +76,17 @@ public class TestController {
 		return ResponseEntity
 				.status(HttpStatus.SERVICE_UNAVAILABLE)
 				.body("Server is down, please after sometime...");
+	}
+
+	@GetMapping("/rl/client/{productId}")
+	@RateLimiter(name="getProductForProductClientRL", fallbackMethod ="fallBackForRateLimiterClientAndTemplate")
+	public ResponseEntity<?> testRateLimiterForRestClientOrTemplate(@PathVariable("productId") String productId){
+		ResponseEntity<ProductSnapshot> forEntity = restTemplate.getForEntity("http://PRODUCT-SERVICE/api/products/" + productId, ProductSnapshot.class);
+		return forEntity;
+	}
+
+	public ResponseEntity<?> fallBackForRateLimiterClientAndTemplate(String productId,Throwable t){
+		return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE)
+				.body("Too Many Requests hitting the server...Try after sometime...");
 	}
 }

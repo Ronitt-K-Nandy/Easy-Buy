@@ -250,8 +250,11 @@ it becomes "HALF-OPEN" after some time. Then keep on hitting the request after t
 it lowers down failure rate and makes the service status "CLOSED" again.
 
 
-    #Feign Client
+    #Feign Client , RestTemplate, RestClient for (@CircuitBreaker, @Retry, @RateLimter)
 
-1) Add dependency , properties make a class to handle fallback method, and link that to the 
+ Add dependency , properties make a class to handle fallback method, and link that to the 
    interface with @FeignClient it is implementing.
-2) 
+
+-------------------------------------------------------------------------------------------------------
+
+##  
