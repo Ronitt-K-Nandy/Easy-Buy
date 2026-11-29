@@ -65,6 +65,22 @@ public class TestController {
 		return null;
 	}
 
+	@GetMapping("/retry/named/client/{productId}")
+	@Retry(name="getProductForProductClientRetryNamed", fallbackMethod = "testRetryForRestClientOrTemplateFallBackNamed")
+	public ResponseEntity<ProductSnapshot> testRetryForRestClientOrTemplateNamed(@PathVariable("productId") String productId){
+		log.info("Retrying...");
+		if(true){
+			throw new NullPointerException();
+		}
+		ResponseEntity<ProductSnapshot> forEntity = restTemplate.getForEntity("http://PRODUCT-SERVICE/api/products/" + productId, ProductSnapshot.class);
+		return forEntity;
+	}
+
+	public ResponseEntity<ProductSnapshot> testRetryForRestClientOrTemplateFallBackNamed(@PathVariable("productId") String productId, Throwable t){
+		log.info("Retry Fallabck ..."+t.getMessage());
+		return null;
+	}
+
 	@GetMapping("/cb/client/{productId}")
 	@CircuitBreaker(name="getProductForProductClientCB", fallbackMethod ="fallBackForCBClientAndTemplate")
 	public ResponseEntity<?> testCBForRestClientOrTemplate(@PathVariable("productId") String productId){
@@ -78,6 +94,19 @@ public class TestController {
 				.body("Server is down, please after sometime...");
 	}
 
+	@GetMapping("/cb/named/client/{productId}")
+	@CircuitBreaker(name="getProductForProductClientCBNamed", fallbackMethod ="fallBackForCBClientAndTemplateNamed")
+	public ResponseEntity<?> testCBForRestClientOrTemplateNamed(@PathVariable("productId") String productId){
+		ResponseEntity<ProductSnapshot> forEntity = restTemplate.getForEntity("http://PRODUCT-SERVICE/api/products/" + productId, ProductSnapshot.class);
+		return forEntity;
+	}
+
+	public ResponseEntity<?> fallBackForCBClientAndTemplateNamed(String productId, Exception ex){
+		return ResponseEntity
+				.status(HttpStatus.SERVICE_UNAVAILABLE)
+				.body("Server is down, please after sometime...");
+	}
+
 	@GetMapping("/rl/client/{productId}")
 	@RateLimiter(name="getProductForProductClientRL", fallbackMethod ="fallBackForRateLimiterClientAndTemplate")
 	public ResponseEntity<?> testRateLimiterForRestClientOrTemplate(@PathVariable("productId") String productId){
@@ -86,6 +115,18 @@ public class TestController {
 	}
 
 	public ResponseEntity<?> fallBackForRateLimiterClientAndTemplate(String productId,Throwable t){
+		return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE)
+				.body("Too Many Requests hitting the server...Try after sometime...");
+	}
+
+	@GetMapping("/rl/default/client/{productId}")
+	@RateLimiter(name="getProductForProductClientDefault", fallbackMethod ="fallBackForRateLimiterClientAndTemplateDefault")
+	public ResponseEntity<?> testRateLimiterForRestClientOrTemplateDefault(@PathVariable("productId") String productId){
+		ResponseEntity<ProductSnapshot> forEntity = restTemplate.getForEntity("http://PRODUCT-SERVICE/api/products/" + productId, ProductSnapshot.class);
+		return forEntity;
+	}
+
+	public ResponseEntity<?> fallBackForRateLimiterClientAndTemplateDefault(String productId,Throwable t){
 		return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE)
 				.body("Too Many Requests hitting the server...Try after sometime...");
 	}
