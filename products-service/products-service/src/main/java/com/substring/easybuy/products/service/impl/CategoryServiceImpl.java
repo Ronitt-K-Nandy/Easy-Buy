@@ -83,7 +83,7 @@ public class CategoryServiceImpl implements CategoryService {
         CategoryDto dto = new CategoryDto();
         dto.setId(category.getId());
         dto.setTitle(category.getTitle());
-        dto.setProducts(category.getProducts() == null ? new ArrayList<>() : category.getProducts().stream().map(product -> {
+        /*dto.setProducts(category.getProducts() == null ? new ArrayList<>() : category.getProducts().stream().map(product -> {
             var productDto = new com.substring.easybuy.products.dto.ProductDto();
             productDto.setId(product.getId());
             productDto.setTitle(product.getTitle());
@@ -96,7 +96,7 @@ public class CategoryServiceImpl implements CategoryService {
             productDto.setCategories(new ArrayList<>());
             productDto.setReviews(new ArrayList<>());
             return productDto;
-        }).collect(Collectors.toList()));
+        }).collect(Collectors.toList()));*/
         return dto;
     }
 }
