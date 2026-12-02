@@ -31,11 +31,21 @@ public class TestController {
 	private RestTemplate restTemplate;
 
 
+	@Retry(name = "testFeignClientRY", fallbackMethod = "testFeignClient")
+	@RateLimiter(name = "testFeignClientRL")
+	@CircuitBreaker(name = "testFeignClientCB")
 	@GetMapping("/{productId}")
 	public ProductResponse testFeignClient(@PathVariable String productId)
 	{
+		System.out.println("Entering teswt Feign Client");
 		return _productClientTest.getProductById(productId);
 	}
+
+	public ProductResponse testFeignClient(String id, Throwable exception) {
+		System.out.println("All resilience attempts exhausted: " + exception.getMessage());
+		return new ProductResponse();
+	}
+
 
 	@GetMapping("/products")
 	public PagedResponse<ProductResponse> testFeignClient2()

@@ -257,4 +257,36 @@ it lowers down failure rate and makes the service status "CLOSED" again.
 
 -------------------------------------------------------------------------------------------------------
 
+## Retry, Rate Limiter, Circuit Breaker
+
+
+resilience4j.retry.retry-aspect-order=1
+resilience4j.ratelimiter.rate-limiter-aspect-order=2
+resilience4j.circuitbreaker.circuit-breaker-aspect-order=3
+
+Incoming Request
+|
+v
+
+Retry Aspect (1)
+|
+v
+
+RateLimiter Aspect (2)
+|
+v
+
+CircuitBreaker Aspect (3)
+|
+v
+
+Actual Controller / Service
+
+To make all of this work together, and in order, remove:
+make spring.cloud.openfeign.circuitbreaker.enabled=false
+and remove the fallback method "fallback = ProductClientTestFallback.class"
+that is added for Circuit Breaker, as it causes double circuit breaking.
+
+-------------------------------------------------------------------------------------------------------
+
 ##  
