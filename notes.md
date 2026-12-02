@@ -289,4 +289,11 @@ that is added for Circuit Breaker, as it causes double circuit breaking.
 
 -------------------------------------------------------------------------------------------------------
 
-##  
+##  Redis for API Gateway (<artifactId>spring-boot-starter-data-redis-reactive</artifactId>)
+1. Install then go to the path, run cmd as administrator > net start memurai -> for starting redis server
+2. memurai-cli ping -> for checking redis server is on, as it returns 'PONG'
+3. net stop memurai -. for stopping redis sever.
+
+-------------------------------------------------------------------------------------------------------
+
+##
