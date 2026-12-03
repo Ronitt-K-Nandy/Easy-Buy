@@ -23,146 +23,194 @@ import jakarta.persistence.Table;
 @Table(name = "orders")
 public class Order {
 
-	@Id
-	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	private Long id;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
-	@Column(nullable = false, unique = true, length = 36)
-	private String orderNumber;
+    @Column(nullable = false, unique = true, length = 36)
+    private String orderNumber;
 
-	@Column(nullable = false, length = 120)
-	private String userId;
+    @Column(nullable = false, length = 120)
+    private String userId;
 
-	@Column(nullable = false, length = 400)
-	private String shippingAddress;
+    //new
+    @Column(nullable = false, length = 120)
+    private String billingName;
 
-	@Column(length = 80)
-	private String paymentMethod;
+    //new
+    @Column(nullable = false, length = 13)
+    private String billingPhone;
 
-	@Enumerated(EnumType.STRING)
-	@Column(nullable = false, length = 20)
-	private OrderStatus status;
+    @Column(nullable = false, length = 400)
+    private String shippingAddress;
 
-	@Column(nullable = false, precision = 14, scale = 2)
-	private BigDecimal totalAmount;
+    @Column(length = 80)
+    @Enumerated(EnumType.STRING)
+    private PaymentMethod paymentMethod;
 
-	@Column(nullable = false)
-	private Instant createdAt;
+    @Enumerated(EnumType.STRING)
+    private PaymentStatus paymentStatus;
 
-	@Column(nullable = false)
-	private Instant updatedAt;
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 20)
+    private OrderStatus status;
 
-	@Column
-	private Instant cancelledAt;
+    @Column(nullable = false, precision = 14, scale = 2)
+    private BigDecimal totalAmount;
 
-	@OneToMany(mappedBy = "order", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
-	private List<OrderItem> items = new ArrayList<>();
+    @Column(nullable = false)
+    private Instant createdAt;
 
-	@PrePersist
-	void onCreate() {
-		Instant now = Instant.now();
-		if (createdAt == null) {
-			createdAt = now;
-		}
-		updatedAt = now;
-		if (status == null) {
-			status = OrderStatus.CONFIRMED;
-		}
-		if (totalAmount == null) {
-			totalAmount = BigDecimal.ZERO;
-		}
-	}
+    @Column(nullable = false)
+    private Instant updatedAt;
 
-	@PreUpdate
-	void onUpdate() {
-		updatedAt = Instant.now();
-	}
+    @Column
+    private Instant cancelledAt;
 
-	public Long getId() {
-		return id;
-	}
+    @Column(columnDefinition = "TEXT")
+    private String extraInformation;
 
-	public void setId(Long id) {
-		this.id = id;
-	}
+    @OneToMany(mappedBy = "order", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
+    private List<OrderItem> items = new ArrayList<>();
 
-	public String getOrderNumber() {
-		return orderNumber;
-	}
+    @PrePersist
+    void onCreate() {
+        Instant now = Instant.now();
+        if (createdAt == null) {
+            createdAt = now;
+        }
+        updatedAt = now;
+        if (status == null) {
+            status = OrderStatus.CONFIRMED;
+        }
+        if (totalAmount == null) {
+            totalAmount = BigDecimal.ZERO;
+        }
+    }
 
-	public void setOrderNumber(String orderNumber) {
-		this.orderNumber = orderNumber;
-	}
+    @PreUpdate
+    void onUpdate() {
+        updatedAt = Instant.now();
+    }
 
-	public String getUserId() {
-		return userId;
-	}
+    public Long getId() {
+        return id;
+    }
 
-	public void setUserId(String userId) {
-		this.userId = userId;
-	}
+    public void setId(Long id) {
+        this.id = id;
+    }
 
-	public String getShippingAddress() {
-		return shippingAddress;
-	}
+    public String getOrderNumber() {
+        return orderNumber;
+    }
 
-	public void setShippingAddress(String shippingAddress) {
-		this.shippingAddress = shippingAddress;
-	}
+    public void setOrderNumber(String orderNumber) {
+        this.orderNumber = orderNumber;
+    }
 
-	public String getPaymentMethod() {
-		return paymentMethod;
-	}
+    public String getUserId() {
+        return userId;
+    }
 
-	public void setPaymentMethod(String paymentMethod) {
-		this.paymentMethod = paymentMethod;
-	}
+    public void setUserId(String userId) {
+        this.userId = userId;
+    }
 
-	public OrderStatus getStatus() {
-		return status;
-	}
+    public String getShippingAddress() {
+        return shippingAddress;
+    }
 
-	public void setStatus(OrderStatus status) {
-		this.status = status;
-	}
+    public void setShippingAddress(String shippingAddress) {
+        this.shippingAddress = shippingAddress;
+    }
 
-	public BigDecimal getTotalAmount() {
-		return totalAmount;
-	}
 
-	public void setTotalAmount(BigDecimal totalAmount) {
-		this.totalAmount = totalAmount;
-	}
+    public OrderStatus getStatus() {
+        return status;
+    }
 
-	public Instant getCreatedAt() {
-		return createdAt;
-	}
+    public void setStatus(OrderStatus status) {
+        this.status = status;
+    }
 
-	public void setCreatedAt(Instant createdAt) {
-		this.createdAt = createdAt;
-	}
+    public BigDecimal getTotalAmount() {
+        return totalAmount;
+    }
 
-	public Instant getUpdatedAt() {
-		return updatedAt;
-	}
+    public void setTotalAmount(BigDecimal totalAmount) {
+        this.totalAmount = totalAmount;
+    }
 
-	public void setUpdatedAt(Instant updatedAt) {
-		this.updatedAt = updatedAt;
-	}
+    public Instant getCreatedAt() {
+        return createdAt;
+    }
 
-	public Instant getCancelledAt() {
-		return cancelledAt;
-	}
+    public void setCreatedAt(Instant createdAt) {
+        this.createdAt = createdAt;
+    }
 
-	public void setCancelledAt(Instant cancelledAt) {
-		this.cancelledAt = cancelledAt;
-	}
+    public Instant getUpdatedAt() {
+        return updatedAt;
+    }
 
-	public List<OrderItem> getItems() {
-		return items;
-	}
+    public void setUpdatedAt(Instant updatedAt) {
+        this.updatedAt = updatedAt;
+    }
 
-	public void setItems(List<OrderItem> items) {
-		this.items = items;
-	}
+    public Instant getCancelledAt() {
+        return cancelledAt;
+    }
+
+    public void setCancelledAt(Instant cancelledAt) {
+        this.cancelledAt = cancelledAt;
+    }
+
+    public List<OrderItem> getItems() {
+        return items;
+    }
+
+    public void setItems(List<OrderItem> items) {
+        this.items = items;
+    }
+
+    public PaymentMethod getPaymentMethod() {
+        return paymentMethod;
+    }
+
+    public void setPaymentMethod(PaymentMethod paymentMethod) {
+        this.paymentMethod = paymentMethod;
+    }
+
+    public PaymentStatus getPaymentStatus() {
+        return paymentStatus;
+    }
+
+    public void setPaymentStatus(PaymentStatus paymentStatus) {
+        this.paymentStatus = paymentStatus;
+    }
+
+    public String getBillingName() {
+        return billingName;
+    }
+
+    public void setBillingName(String billingName) {
+        this.billingName = billingName;
+    }
+
+    public String getBillingPhone() {
+        return billingPhone;
+    }
+
+    public void setBillingPhone(String billingPhone) {
+        this.billingPhone = billingPhone;
+    }
+
+    public String getExtraInformation() {
+        return extraInformation;
+    }
+
+    public void setExtraInformation(String extraInformation) {
+        this.extraInformation = extraInformation;
+    }
 }

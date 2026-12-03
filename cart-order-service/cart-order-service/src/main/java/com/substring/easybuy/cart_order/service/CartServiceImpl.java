@@ -31,6 +31,7 @@ public class CartServiceImpl implements CartService {
 	private final CartRepository cartRepository;
 	private final ProductClient productClient;
 
+	// it inject the dependencies
 	public CartServiceImpl(CartRepository cartRepository, ProductClient productClient) {
 		this.cartRepository = cartRepository;
 		this.productClient = productClient;
@@ -39,11 +40,17 @@ public class CartServiceImpl implements CartService {
 	@Override
 	@Transactional(readOnly = true)
 	public CartResponse getCart(String userId) {
-		return toResponse(getOrCreateActiveCart(userId));
+
+		//if user cart is there in database it will fetch that cart
+		//if not then it will create a new cart and return that[empty]
+		Cart cart = getOrCreateActiveCart(userId);
+
+		return toResponse(cart);
 	}
 
 	@Override
 	public CartResponse addItem(String userId, AddCartItemRequest request) {
+		//fetch cart from database[user]
 		Cart cart = getOrCreateActiveCart(userId);
 		ProductSnapshot product = fetchProduct(request.productId());
 		CartItem item = cart.getItems().stream()
