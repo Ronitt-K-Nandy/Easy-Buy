@@ -7,7 +7,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 
 import java.util.UUID;
 
-@FeignClient(name = "${PRODUCT_SERVICE_NAME}", url = "${PRODUCT_SERVICE_URL:}")
+@FeignClient(name = "${PRODUCT_APPLICATION_NAME}", url = "${PRODUCT_SERVICE_URL:}")
 public interface ProductClient {
 
     @GetMapping("/api/products/{productId}")

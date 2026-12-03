@@ -8,7 +8,10 @@ import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 
-@FeignClient(name = "${PRODUCT_SERVICE_NAME}",url = "${PRODUCT_SERVICE_URL:}",fallback = ProductClientFallback.class)
+//Changing the name, because this FeignClient matches with the name of "@FeignClient(name = "${product.service.id}"
+//in ProductClientTest, so changing it to "ABCD"
+//@FeignClient(name = "${PRODUCT_APPLICATION_NAME}",url = "${PRODUCT_SERVICE_URL:}",fallback = ProductClientFallback.class)
+@FeignClient(name = "ABCD",url = "${PRODUCT_SERVICE_URL:}",fallback = ProductClientFallback.class)
 public interface ProductClient {
 
 	@GetMapping("/api/products/{productId}")
