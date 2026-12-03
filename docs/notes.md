@@ -309,4 +309,7 @@ that is added for Circuit Breaker, as it causes double circuit breaking.
 
 -------------------------------------------------------------------------------------------------------
 
-##
+## Use one service into another
+
+1. Using Common Service .jar into Cart-Order Service.
+2. Make .jar > delete the file(ProductSnapshot) from Cart-Order Service, add them into the pom.xml > adding the new import in all the files of the Cart-Order Service.

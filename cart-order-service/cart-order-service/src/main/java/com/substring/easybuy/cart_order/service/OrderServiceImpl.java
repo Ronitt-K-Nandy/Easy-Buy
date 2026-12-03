@@ -10,6 +10,7 @@ import java.util.UUID;
 import com.substring.easybuy.cart_order.client.ProductClient;
 import com.substring.easybuy.cart_order.client.ProductClientTest;
 import com.substring.easybuy.cart_order.dto.*;
+import com.substring.easybuy.common.payload.ProductSnapshot;
 import io.github.resilience4j.circuitbreaker.annotation.CircuitBreaker;
 import io.github.resilience4j.retry.annotation.Retry;
 import lombok.RequiredArgsConstructor;

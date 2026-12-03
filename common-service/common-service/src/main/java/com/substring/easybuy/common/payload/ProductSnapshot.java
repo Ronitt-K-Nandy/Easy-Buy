@@ -1,8 +1,8 @@
-package com.substring.easybuy.cart_order.dto;
-
-import java.util.UUID;
+package com.substring.easybuy.common.payload;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+
+import java.util.UUID;
 
 @JsonIgnoreProperties(ignoreUnknown = true)
 public record ProductSnapshot(

@@ -3,7 +3,6 @@ package com.substring.easybuy.cart_order.controller;
 import com.substring.easybuy.cart_order.client.ProductClientTest;
 import com.substring.easybuy.cart_order.dto.PagedResponse;
 import com.substring.easybuy.cart_order.dto.ProductResponse;
-import com.substring.easybuy.cart_order.dto.ProductSnapshot;
 import io.github.resilience4j.circuitbreaker.annotation.CircuitBreaker;
 import io.github.resilience4j.ratelimiter.annotation.RateLimiter;
 import io.github.resilience4j.retry.annotation.Retry;

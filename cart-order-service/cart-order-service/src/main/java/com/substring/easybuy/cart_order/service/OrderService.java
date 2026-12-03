@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.UUID;
 
 import com.substring.easybuy.cart_order.dto.*;
+import com.substring.easybuy.common.payload.ProductSnapshot;
 
 public interface OrderService {
 

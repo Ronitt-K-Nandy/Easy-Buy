@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
+import com.substring.easybuy.common.payload.ProductSnapshot;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
@@ -17,7 +18,6 @@ import com.substring.easybuy.cart_order.entity.CartStatus;
 import com.substring.easybuy.cart_order.dto.AddCartItemRequest;
 import com.substring.easybuy.cart_order.dto.CartItemResponse;
 import com.substring.easybuy.cart_order.dto.CartResponse;
-import com.substring.easybuy.cart_order.dto.ProductSnapshot;
 import com.substring.easybuy.cart_order.dto.UpdateCartItemRequest;
 import com.substring.easybuy.cart_order.exception.BusinessRuleException;
 import com.substring.easybuy.cart_order.exception.ExternalServiceException;
