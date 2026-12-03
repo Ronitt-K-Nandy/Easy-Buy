@@ -42,6 +42,7 @@ public class RouteConfig {
                         .path("/products", "/products/**")
                         .filters(f -> f
                                 .addRequestHeader("x-api-gateway", "value from api gateway")
+                                //while testing add "user" in key and a random value in "Value" under Headers in Postman
                                 .requestRateLimiter(rateLimitConfig -> rateLimitConfig.setKeyResolver(keyResolver).setRateLimiter(redisRateLimiter))
                                 .circuitBreaker(c -> c.setName("productCircuitBreaker")
                                                             .setFallbackUri("forward:/product-fallback"))
