@@ -192,6 +192,19 @@ and,
 	ProductSnapshot fetchProductsForInventory(@PathVariable("productId") UUID productId);
 }
 
+
+# One important Concept:
+
+
+1. How Target Address Resolution & Load Balancing Work
+
+• ProductClient (name = "${product.service.id}", url = "${PRODUCT_SERVICE_URL}"):
+• When PRODUCT_SERVICE_URL IS set (e.g., http://localhost:8082 or https://example.com): Feign bypasses Service Discovery and the Load Balancer completely, sending every request directly to that exact URL.
+• When PRODUCT_SERVICE_URL is NOT set (the : defaults it to an empty string ""): Spring Cloud OpenFeign treats an empty url as "no URL provided" and falls back to Service Discovery—looking up in your registry (like Eureka). Note: Unless your product service is actually registered under the exact name productClient, this fallback will fail with a load balancer error.
+
+• ProductClientTest (name = "${product.service.id}", no url):
+• Always uses Service Discovery & Load Balancing: Because url is omitted, Feign will never use a hardcoded address. It resolves ${product.service.id} (e.g., product-service) from your properties, queries your Service Registry (Eureka/Consul) for all live instances of product-service, and uses Spring Cloud LoadBalancer to distribute requests across them.
+
 -------------------------------------------------------------------------------------------------------
 
 ##  Directly passwords cannot be used for git. Ex- in Config Server application.yml

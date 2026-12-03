@@ -48,6 +48,15 @@ public class ProductServiceImpl implements ProductService {
     public PagedResponse<ProductDto> getAllProducts(int page, int size) {
         Pageable pageable = PageRequest.of(page, size);
         Page<Product> productPage = productRepo.findAll(pageable);
+
+        //method reference from java8 feature
+
+//        Page<Product>
+
+//       productPage.map(this::toDto)-- Page<ProductDTO>
+
+//       toPagedResponse---> PagedResponse
+
         return toPagedResponse(productPage.map(this::toDto));
     }
 
@@ -60,12 +69,17 @@ public class ProductServiceImpl implements ProductService {
     public PagedResponse<ProductDto> getProductsByCategoryId(Long categoryId, int page, int size) {
         Pageable pageable = PageRequest.of(page, size);
         Page<Product> productPage = productRepo.findByCategoriesId(categoryId, pageable);
+
+        //conversations
         return toPagedResponse(productPage.map(this::toDto));
     }
 
     @Override
     public ProductDto createProduct(ProductDto productDto) {
         Product product = new Product();
+        //copy--> product dto ki values --> product [Mapper]
+        //custom logics
+        //modelMapper.map(productDto,Product.class)
         applyBasicFields(product, productDto);
         List<Category> categories = resolveCategories(productDto.getCategories());
         product.setCategories(categories);
@@ -82,8 +96,11 @@ public class ProductServiceImpl implements ProductService {
         if (productDto.getCategories() != null) {
             List<Category> categories = resolveCategories(productDto.getCategories());
             product.setCategories(categories);
+            //update product with category
             Product savedProduct = productRepo.save(product);
+            //syncing..
             syncCategoryLinks(savedProduct, categories);
+            //product --> product dto
             return toDto(savedProduct);
         }
         return toDto(productRepo.save(product));
@@ -113,8 +130,12 @@ public class ProductServiceImpl implements ProductService {
     public ProductDto removeCategoryFromProduct(UUID productId, Long categoryId) {
         Product product = findProduct(productId);
         Category category = findCategory(categoryId);
+
+        //1step
         product.getCategories().remove(category);
+        //2step
         category.getProducts().remove(product);
+
         categoryRepo.save(category);
         return toDto(productRepo.save(product));
     }
@@ -132,8 +153,13 @@ public class ProductServiceImpl implements ProductService {
 
     @Override
     public ProductDto addProductImages(UUID productId, List<MultipartFile> files) {
+//        fetch product
         Product product = findProduct(productId);
+
+        //will upload the images:
         List<String> uploadedUrls = uploadImages(files);
+
+
         if (product.getProductImages() == null) {
             product.setProductImages(new ArrayList<>());
         }
@@ -147,6 +173,8 @@ public class ProductServiceImpl implements ProductService {
         return product.getProductImages() == null ? new ArrayList<>() : new ArrayList<>(product.getProductImages());
     }
 
+
+    //reuse:
     private Product findProduct(UUID productId) {
         return productRepo.findById(productId)
                 .orElseThrow(() -> new ResourceNotFoundException("Product not found: " + productId));
@@ -158,6 +186,7 @@ public class ProductServiceImpl implements ProductService {
     }
 
     private void applyBasicFields(Product product, ProductDto productDto) {
+        //custom logic
         product.setTitle(productDto.getTitle());
         product.setShortDesc(productDto.getShortDesc());
         product.setLongDesc(productDto.getLongDesc());
@@ -229,7 +258,7 @@ public class ProductServiceImpl implements ProductService {
         CategoryDto dto = new CategoryDto();
         dto.setId(category.getId());
         dto.setTitle(category.getTitle());
-        //dto.setProducts(new ArrayList<>());
+//        dto.setProducts(new ArrayList<>());
         return dto;
     }
 

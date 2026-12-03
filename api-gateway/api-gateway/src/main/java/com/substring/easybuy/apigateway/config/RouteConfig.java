@@ -1,13 +1,16 @@
-package com.substring.easybuy.apigateway.config;
+package com.substring.easybuy.apigateway;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.cloud.gateway.filter.ratelimit.KeyResolver;
+import org.springframework.cloud.gateway.filter.ratelimit.RateLimiter;
 import org.springframework.cloud.gateway.filter.ratelimit.RedisRateLimiter;
 import org.springframework.cloud.gateway.route.RouteLocator;
 import org.springframework.cloud.gateway.route.builder.RouteLocatorBuilder;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Profile;
 import org.springframework.http.HttpMethod;
+import reactor.core.publisher.Mono;
 
 import java.time.Duration;
 
@@ -17,14 +20,18 @@ public class RouteConfig {
 
     private final String productServiceId;
     private final String cartOrderServiceId;
+    private final String usersServiceId;
     private final String inventoryServiceId;
     private KeyResolver keyResolver;
     private RedisRateLimiter redisRateLimiter;
 
-    public RouteConfig(@Value("${PRODUCT_APPLICATION_NAME}") String productServiceId, @Value("${CART_ORDER_APPLICATION_NAME}") String cartOrderServiceId
-            , @Value("${INVENTORY_APPLICATION_NAME}") String inventoryServiceId) {
+    public RouteConfig(@Value("${PRODUCT_APPLICATION_NAME}") String productServiceId,
+                       @Value("${CART_ORDER_APPLICATION_NAME}") String cartOrderServiceId,
+                       @Value("${USER_APPLICATION_NAME}") String usersServiceId,
+                       @Value("${INVENTORY_APPLICATION_NAME}") String inventoryServiceId) {
         this.productServiceId = productServiceId;
         this.cartOrderServiceId = cartOrderServiceId;
+        this.usersServiceId = usersServiceId;
         this.inventoryServiceId = inventoryServiceId;
     }
 
@@ -45,15 +52,21 @@ public class RouteConfig {
                         .path("/carts","/carts/**")
                         .filters(f -> f
                         .rewritePath("^/carts$", "/api/carts")
-                        .rewritePath("^/carts/(?<remaining>.*)", "/api/carts/${remaining}"))
+                        .rewritePath("^/carts/(?<remaining>.*)", "/api/carts/${remaining}")
+                                .retry(retryConfig -> retryConfig.setRetries(3)
+                                    .setMethods(HttpMethod.GET, HttpMethod.POST)
+                                    .setBackoff(Duration.ofMillis(100), Duration.ofMillis(1000), 2, true)))
                         .uri("lb://"+cartOrderServiceId))
+                .route("users-route", route -> route.path("/users/**").filters(f ->
+                        f.rewritePath("/users/?(?<remaining>.*)", "/${remaining}")
+                ).uri("lb://" + usersServiceId))
                 .route("inventory-route", route -> route
                         .path("/inventories","/inventories/**")
                         .filters(f -> f
-                            .rewritePath("^/inventories$", "/api/inventories")
-                            .rewritePath("^/inventories/(?<remaining>.*)", "/api/inventories/${remaining}")
-                            .retry(retryConfig -> retryConfig.setRetries(3)
-                                    .setMethods(HttpMethod.GET, HttpMethod.POST)
+                                .rewritePath("^/inventories$", "/api/inventories")
+                                .rewritePath("^/inventories/(?<remaining>.*)", "/api/inventories/${remaining}")
+                                .retry(retryConfig -> retryConfig.setRetries(3)
+                                        .setMethods(HttpMethod.GET, HttpMethod.POST)
                                     .setBackoff(
                                             Duration.ofMillis(100),
                                             Duration.ofMillis(1000),
