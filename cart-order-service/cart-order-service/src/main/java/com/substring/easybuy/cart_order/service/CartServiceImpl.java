@@ -6,6 +6,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
+import com.substring.easybuy.cart_order.client.ProductClientTest;
+import com.substring.easybuy.cart_order.dto.*;
 import com.substring.easybuy.common.payload.ProductSnapshot;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -15,10 +17,6 @@ import com.substring.easybuy.cart_order.client.ProductClient;
 import com.substring.easybuy.cart_order.entity.Cart;
 import com.substring.easybuy.cart_order.entity.CartItem;
 import com.substring.easybuy.cart_order.entity.CartStatus;
-import com.substring.easybuy.cart_order.dto.AddCartItemRequest;
-import com.substring.easybuy.cart_order.dto.CartItemResponse;
-import com.substring.easybuy.cart_order.dto.CartResponse;
-import com.substring.easybuy.cart_order.dto.UpdateCartItemRequest;
 import com.substring.easybuy.cart_order.exception.BusinessRuleException;
 import com.substring.easybuy.cart_order.exception.ExternalServiceException;
 import com.substring.easybuy.cart_order.exception.ResourceNotFoundException;
@@ -30,15 +28,17 @@ public class CartServiceImpl implements CartService {
 
 	private final CartRepository cartRepository;
 	private final ProductClient productClient;
+	private final ProductClientTest productClientTest;
 
 	// it inject the dependencies
-	public CartServiceImpl(CartRepository cartRepository, ProductClient productClient) {
+	public CartServiceImpl(CartRepository cartRepository, ProductClient productClient, ProductClientTest productClientTest) {
 		this.cartRepository = cartRepository;
 		this.productClient = productClient;
+		this.productClientTest = productClientTest;
 	}
 
 	@Override
-	@Transactional(readOnly = true)
+	@Transactional
 	public CartResponse getCart(String userId) {
 
 		//if user cart is there in database it will fetch that cart
@@ -117,7 +117,18 @@ public class CartServiceImpl implements CartService {
 
 	private ProductSnapshot fetchProduct(UUID productId) {
 		try {
-			ProductSnapshot product = productClient.getProductById(productId);
+			//ProductSnapshot product = productClient.getProductById(productId);
+			ProductResponse productResponse = productClientTest.getProductById(productId.toString());
+			ProductSnapshot product = new ProductSnapshot(
+					UUID.fromString(productResponse.getId()),
+					productResponse.getTitle(),
+					productResponse.getShortDesc(),
+					productResponse.getLongDesc(),
+					productResponse.getPrice(),
+					productResponse.getDiscount(),
+					productResponse.getLive()
+			);
+
 			if (product == null || Boolean.FALSE.equals(product.live())) {
 				throw new BusinessRuleException("Product is not available: " + productId);
 			}

@@ -153,6 +153,10 @@ public class OrderServiceImpl implements OrderService {
             Order order = buildOrderFromCart(cart, request);
             Order saved = orderRepository.save(order);
 
+
+            //saving order
+            saved = orderRepository.save(saved);
+
             cart.setStatus(CartStatus.CHECKED_OUT);
             cart.setCheckedOutAt(Instant.now());
             cart.getItems().clear();
@@ -244,6 +248,7 @@ public class OrderServiceImpl implements OrderService {
         order.setExtraInformation(request.extraInformation().trim());
         order.setShippingAddress(request.shippingAddress().trim());
         order.setPaymentMethod(request.paymentMethod());
+        order.setPaymentStatus(PaymentStatus.PENDING);
         order.setStatus(OrderStatus.CONFIRMED);
         order.setItems(new ArrayList<>());
 
