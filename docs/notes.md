@@ -251,7 +251,26 @@ Also, use "/decrypt" to decrypt and see the actual password.
 
 ##  Circuit Breaker Pattern
 
-    #Api Gateway
+## Api Gateway
+
+It is also known as Edge Server, is the single entry-point of all the client requests in a 
+microservices architecture.
+
+It acts as a reverse proxy for incoming requests to the appropriate microservice, applying
+cross-cutting concerns like authentication, logging, rate limitng, protocol translation.
+
+Advantages:
+
+a) Request Validation - Validates headers, query parameters, payloads before forwarding.
+b) Include and Exclude list - Restrict access to certain APIs or services.
+c) Authentication & Authorization - Centralized token verification and permission checks.
+d) Rate limiting - Limit requests per client to prevent abuse.
+e) Dynamic Routing - Route to different services dynamically(Load balancing, Canary Release)
+f) Modify Requests - Rewrite URLs, add/remove headers before forwarding.
+g) Protocol Conversion - HTTP -> gRPCs, WebSocket
+h) Exception Handling - Handle services failures gracefully with fallback responses.
+i) Circuit Breaker - Stops sending requests to failing services temporarily.
+
 1) For API Gateway - add dependency, and properties, and make changes in the file.
 2) For testing you need to access "actuator/circuitbreakers", to check the failure rates,
     no. of attempts, then, State(open,closed, half-open)
