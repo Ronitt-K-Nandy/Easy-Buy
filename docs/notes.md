@@ -332,3 +332,21 @@ that is added for Circuit Breaker, as it causes double circuit breaking.
 
 1. Using Common Service .jar into Cart-Order Service.
 2. Make .jar > delete the file(ProductSnapshot) from Cart-Order Service, add them into the pom.xml > adding the new import in all the files of the Cart-Order Service.
+
+-------------------------------------------------------------------------------------------------------
+
+## Kafka
+
+# Ways to use in Spring Boot project
+
+1. Raw Apache Kafka
+2. <spring-boot-starter-kafka/> -> also adds Kafka-Client, Spring Messaging, Spring Core by default
+3. Spring Cloud functions + Spring Cloud Streams
+
+This provides an anstraction or interface where it can work with more than 2 different brokers.
+                        __________________
+                        |                |---------> RabbitMQ
+                        |    Interface   |---------> Apache Kafka
+                        |                |
+                        |________________|
+
