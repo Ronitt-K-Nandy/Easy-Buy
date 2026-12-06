@@ -1,4 +1,4 @@
-package com.substring.easybuy.inventory.domain;
+package com.substring.easybuy.common.events;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
