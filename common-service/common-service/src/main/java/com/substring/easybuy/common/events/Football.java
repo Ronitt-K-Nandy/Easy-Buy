@@ -13,9 +13,9 @@ public class Football {
 
 	private int footballId;
 
-	private String FootballTeamName;
+	private String footballTeamName;
 
 	private int noOfTrophies;
 
-	private String FootballRemarks;
+	private String footballRemarks;
 }

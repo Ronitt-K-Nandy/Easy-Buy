@@ -2,12 +2,14 @@ package com.substring.easybuy.products;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.cloud.bus.jackson.RemoteApplicationEventScan;
 import org.springframework.data.jpa.repository.config.EnableJpaAuditing;
 
 import java.util.TimeZone;
 
 @EnableJpaAuditing
 @SpringBootApplication
+@RemoteApplicationEventScan(basePackages = "com.substring.easybuy.common.events")
 public class ProductsServiceApplication {
 
 	public static void main(String[] args) {
