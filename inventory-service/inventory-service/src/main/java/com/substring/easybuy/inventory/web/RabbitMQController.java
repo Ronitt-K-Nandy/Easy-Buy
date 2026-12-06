@@ -1,6 +1,6 @@
 package com.substring.easybuy.inventory.web;
 
-import com.substring.easybuy.inventory.domain.Football;
+import com.substring.easybuy.common.events.Football;
 import com.substring.easybuy.inventory.publisher.RabbitMQ_Inventory_Message_Producer;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.validation.annotation.Validated;

@@ -1,6 +1,6 @@
 package com.substring.easybuy.products.controller;
 
-import com.substring.easybuy.products.entity.Football;
+import com.substring.easybuy.common.events.Football;
 import com.substring.easybuy.products.publisher.RabbitMQ_Product_Message_Producer;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;

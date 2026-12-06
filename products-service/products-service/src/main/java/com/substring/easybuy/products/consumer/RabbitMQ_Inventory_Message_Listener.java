@@ -1,6 +1,6 @@
 package com.substring.easybuy.products.consumer;
 
-import com.substring.easybuy.products.entity.Football;
+import com.substring.easybuy.common.events.Football;
 import org.springframework.amqp.rabbit.annotation.RabbitListener;
 import org.springframework.stereotype.Component;
 
