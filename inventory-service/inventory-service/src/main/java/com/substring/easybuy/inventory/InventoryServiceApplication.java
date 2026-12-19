@@ -7,7 +7,7 @@ import org.springframework.cloud.openfeign.EnableFeignClients;
 
 @SpringBootApplication
 @EnableFeignClients
-@RemoteApplicationEventScan(basePackages = "com.substring.easybuy.common.events")
+@RemoteApplicationEventScan(basePackages = "com.substring.easybuy.common.events") //@RemoteApplicationEventScan(basePackages = {"com.acme", "foo.bar", "fizz.buzz"})
 public class InventoryServiceApplication {
 
 	public static void main(String[] args) {

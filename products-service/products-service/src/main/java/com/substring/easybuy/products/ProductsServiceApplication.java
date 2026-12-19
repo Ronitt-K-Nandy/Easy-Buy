@@ -9,7 +9,7 @@ import java.util.TimeZone;
 
 @EnableJpaAuditing
 @SpringBootApplication
-@RemoteApplicationEventScan(basePackages = "com.substring.easybuy.common.events")
+@RemoteApplicationEventScan(basePackages = "com.substring.easybuy.common.events") //@RemoteApplicationEventScan(basePackages = {"com.acme", "foo.bar", "fizz.buzz"})
 public class ProductsServiceApplication {
 
 	public static void main(String[] args) {
